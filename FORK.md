@@ -10,9 +10,9 @@ Licensed GPL-3.0 like the original (see `LICENSE`).
   Save Preset and Reset FloatBar are gone). QuickTools shows/hides my bar.
 - The original floating bar is hidden, and long-pressing tools no longer adds
   them to it.
-- Fixed bar: Fountain pen and Fineliner in the bottom-left corner, magenta,
+- Fixed bar: Fountain pen, Fineliner and Highlighter in the bottom-left corner, magenta,
   blue and green dots in the bottom-right corner. Tapping a pen
-  (even the active one) resets the colour to black. No border, no hide handle.
+  (even the active one) resets the colour to black (yellow for the highlighter). No border, no hide handle.
   They're hardcoded in the `RM-Draw` block at the end of the file.
 - The floating layers bar is unchanged.
 

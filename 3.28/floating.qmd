@@ -1619,7 +1619,7 @@ END AFFECT
 ; ---------------------------------------------------------------------------
 ; RM-Draw: fixed pens (bottom left) and colour dots (bottom right).
 ; Edit the two model lists below to change pens or colours.
-;   Pen tool ids:   21 fountain pen, 17 fineliner, 15 ballpoint, 14 pencil,
+;   Pen tool ids:   21 fountain pen, 17 fineliner, 18 highlighter, 15 ballpoint, 14 pencil,
 ;                   13 mechanical pencil, 16 marker, 12 paintbrush
 ;   Colour enums:   0 black, 1 gray, 2 white, 6 blue, 7 red, 10 green,
 ;                   11 cyan, 12 magenta, 13 yellow
@@ -1639,7 +1639,8 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 				Repeater {
 					model: [
 						{ tool: 21, icon: "qrc:/ark/icons/calligraphy_pen_tip", name: "Fountain" },
-						{ tool: 17, icon: "qrc:/ark/icons/fineliner_tip", name: "Fineliner" }
+						{ tool: 17, icon: "qrc:/ark/icons/fineliner_tip", name: "Fineliner" },
+						{ tool: 18, icon: "qrc:/ark/icons/highlighter_tip", name: "Highlighter" }
 					]
 					Item {
 						required property var modelData
@@ -1679,9 +1680,15 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 								let currentThickness = documentViewTools.activePen.thickness;
 								toolbar.selectPen("primary");
 								documentViewTools.activePen.tool = modelData.tool;
-								/* Tapping a pen always resets the colour to black. */
-								documentViewTools.activePen.color = 0;
-								documentViewTools.activePen.colorCode = 4278190080;
+								/* Tapping a pen always resets its colour: black for pens,
+								   the default yellow for the highlighter (black isn't a highlighter colour). */
+								if (modelData.tool === 18) {
+									documentViewTools.activePen.color = 9;
+									documentViewTools.activePen.colorCode = 4294962549;
+								} else {
+									documentViewTools.activePen.color = 0;
+									documentViewTools.activePen.colorCode = 4278190080;
+								}
 								documentViewTools.activePen.thickness = currentThickness;
 							}
 						}
