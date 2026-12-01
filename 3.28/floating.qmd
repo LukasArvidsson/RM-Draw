@@ -1620,7 +1620,8 @@ END AFFECT
 ; RM-Draw: fixed pens (bottom left) and colour dots (bottom right).
 ; Edit the two model lists below to change pens or colours.
 ;   Lines marked PRO_ONLY are only deployed to the Paper Pro
-;   (deploy.sh strips them for other tablets).
+;   (deploy.sh strips them for other tablets), as are whole blocks between
+;   the PRO_ONLY begin/end comment markers (the line-width column).
 ;   Pen tool ids:   21 fountain pen, 17 fineliner, 18 highlighter, 15 ballpoint, 14 pencil,
 ;                   13 mechanical pencil, 16 marker, 12 paintbrush
 ;   Colour enums:   0 black, 1 gray, 2 white, 6 blue, 7 red, 10 green,
@@ -1698,6 +1699,66 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 					}
 				}
 			}
+			// PRO_ONLY_BEGIN: line widths above the fountain pen (Paper Pro only)
+			Column {
+				id: rmDrawWidths
+				visible: rmDrawPens.visible
+				x: rmDrawPens.x
+				y: rmDrawPens.y - height - 12
+				z: 100
+				spacing: 12
+				Repeater {
+					/* top to bottom: heavy, medium, small (small sits next to the pen) */
+					model: [
+						{ thickness: 3, icon: "qrc:/ark/icons/stroke_thick", name: "Heavy" },
+						{ thickness: 2, icon: "qrc:/ark/icons/stroke_medium", name: "Medium" },
+						{ thickness: 1, icon: "qrc:/ark/icons/stroke_thin", name: "Small" }
+					]
+					Item {
+						required property var modelData
+						readonly property bool isActive: documentViewTools.isWritingTool(documentViewTools.activePen.tool) && documentViewTools.activePen.thickness === modelData.thickness
+						width: 64
+						height: 64
+						Image {
+							id: rmDrawWidthIcon
+							anchors.centerIn: parent
+							width: 48
+							height: 48
+							sourceSize.width: 48
+							sourceSize.height: 48
+							fillMode: Image.PreserveAspectFit
+							source: modelData.icon
+						}
+						Text {
+							anchors.centerIn: parent
+							visible: rmDrawWidthIcon.status === Image.Error
+							text: modelData.name
+							font.pointSize: 8
+							color: "black"
+						}
+						Rectangle {
+							visible: parent.isActive
+							anchors.horizontalCenter: parent.horizontalCenter
+							anchors.bottom: parent.bottom
+							width: 32
+							height: 4
+							radius: 2
+							color: "black"
+							antialiasing: false
+						}
+						MouseArea {
+							anchors.fill: parent
+							onClicked: {
+								if (!documentViewTools.isWritingTool(documentViewTools.activePen.tool)) {
+									toolbar.selectPen("primary");
+								}
+								documentViewTools.activePen.thickness = modelData.thickness;
+							}
+						}
+					}
+				}
+			}
+			// PRO_ONLY_END
 			Row {
 				id: rmDrawColours
 				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible
