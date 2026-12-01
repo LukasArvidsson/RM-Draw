@@ -1619,7 +1619,7 @@ END AFFECT
 ; ---------------------------------------------------------------------------
 ; RM-Draw: fixed pens (bottom left) and colour dots (bottom right).
 ; Edit the two model lists below to change pens or colours.
-;   Lines marked MOVE_ONLY are only deployed to the Paper Pro Move
+;   Lines marked PRO_ONLY are only deployed to the Paper Pro
 ;   (deploy.sh strips them for other tablets).
 ;   Pen tool ids:   21 fountain pen, 17 fineliner, 18 highlighter, 15 ballpoint, 14 pencil,
 ;                   13 mechanical pencil, 16 marker, 12 paintbrush
@@ -1643,7 +1643,7 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 						{ tool: 21, icon: "qrc:/ark/icons/calligraphy_pen_tip", name: "Fountain" },
 						{ tool: 17, icon: "qrc:/ark/icons/fineliner_tip", name: "Fineliner" },
 						{ tool: 18, icon: "qrc:/ark/icons/highlighter_tip", name: "Highlighter" },
-						/* MOVE_ONLY */ { tool: 14, icon: "qrc:/ark/icons/pencil_tip", name: "Pencil" },
+						/* PRO_ONLY */ { tool: 14, icon: "qrc:/ark/icons/pencil_tip", name: "Pencil" },
 					]
 					Item {
 						required property var modelData
@@ -1710,7 +1710,7 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 						{ palette: 12, rgb: 4278190080, shown: "magenta" },
 						{ palette: 6, rgb: 4278190080, shown: "blue" },
 						{ palette: 10, rgb: 4278190080, shown: "limegreen" },
-						/* MOVE_ONLY */ { palette: 2, rgb: 4278190080, shown: "white" },
+						/* PRO_ONLY */ { palette: 2, rgb: 4278190080, shown: "white" },
 					]
 					Item {
 						required property var modelData
