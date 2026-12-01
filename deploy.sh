@@ -2,6 +2,9 @@
 # Copy my floating toolbar onto the reMarkable and restart xovi.
 # Usage: ./deploy.sh [host]   (default host: 10.11.99.1, the USB address)
 # Override the firmware folder with FW=3.29 ./deploy.sh
+# The tablet model is detected automatically; override with MODEL=move or
+# MODEL=pro. Lines marked MOVE_ONLY in the .qmd (pencil, white dot) are only
+# kept for the Paper Pro Move.
 set -euo pipefail
 
 HOST="${1:-10.11.99.1}"
@@ -11,8 +14,26 @@ SRC="$(dirname "$0")/$FW/floating.qmd"
 
 [ -f "$SRC" ] || { echo "No $SRC found" >&2; exit 1; }
 
-echo "Copying $SRC to root@$HOST:$QMD_DIR/"
-scp "$SRC" "root@$HOST:$QMD_DIR/floating.qmd"
+if [ -z "${MODEL:-}" ]; then
+  MACHINE="$(ssh "root@$HOST" 'cat /sys/devices/soc0/machine 2>/dev/null' || true)"
+  echo "Tablet reports: ${MACHINE:-unknown}"
+  case "$MACHINE" in
+    *[Cc]hiappa*|*[Mm]ove*) MODEL=move ;;
+    *[Ff]errari*)           MODEL=pro ;;
+    *) echo "Couldn't tell which tablet this is. Run again with MODEL=move or MODEL=pro." >&2; exit 1 ;;
+  esac
+fi
+
+OUT="$(mktemp)"
+trap 'rm -f "$OUT"' EXIT
+case "$MODEL" in
+  move) cp "$SRC" "$OUT" ;;
+  pro)  grep -v 'MOVE_ONLY' "$SRC" > "$OUT" ;;
+  *) echo "MODEL must be move or pro" >&2; exit 1 ;;
+esac
+
+echo "Copying $SRC ($MODEL version) to root@$HOST:$QMD_DIR/"
+scp "$OUT" "root@$HOST:$QMD_DIR/floating.qmd"
 
 echo "Restarting xovi..."
 # xovi installs its own start script; fall back to restarting xochitl.
