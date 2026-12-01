@@ -14,8 +14,9 @@ Licensed GPL-3.0 like the original (see `LICENSE`).
   blue and green dots in the bottom-right corner. Tapping a pen
   (even the active one) resets the colour to black (yellow for the highlighter). No border, no hide handle.
   They're hardcoded in the `RM-Draw` block at the end of the file.
-- Paper Pro only: a Pencil after the Highlighter and a white dot after
-  green (lines marked `PRO_ONLY`; `deploy.sh` detects the model and strips
+- Paper Pro only: a Pencil after the Highlighter, a white dot after
+  green, and a thickness column above the Fountain pen (thin at the bottom,
+  then medium, thick on top) (lines marked `PRO_ONLY`; `deploy.sh` detects the model and strips
   them for the Paper Pro Move, or set `MODEL=move|pro`).
 - The floating layers bar is unchanged.
 

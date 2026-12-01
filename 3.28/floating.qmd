@@ -1625,12 +1625,61 @@ END AFFECT
 ;                   13 mechanical pencil, 16 marker, 12 paintbrush
 ;   Colour enums:   0 black, 1 gray, 2 white, 6 blue, 7 red, 10 green,
 ;                   11 cyan, 12 magenta, 13 yellow
+;   Thickness:      1 thin, 2 medium, 3 thick (column above the fountain pen;
+;                   every entry is PRO_ONLY, so the column is empty on the Move)
 ; Show/hide both with "QuickTools" in the pen menu.
 ; ---------------------------------------------------------------------------
 AFFECT /qml/device/view/documentview/DocumentView.qml
 	TRAVERSE FocusScope > Item#_uiContainer
 		LOCATE AFTER Toolbar
 		INSERT {
+			Column {
+				id: rmDrawThickness
+				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible
+				x: 24
+				y: rmDrawPens.y - height - 12
+				z: 100
+				spacing: 12
+				Repeater {
+					/* Top to bottom: thick, medium, thin. */
+					model: [
+						/* PRO_ONLY */ { thickness: 3, bar: 10 },
+						/* PRO_ONLY */ { thickness: 2, bar: 6 },
+						/* PRO_ONLY */ { thickness: 1, bar: 2 },
+					]
+					Item {
+						required property var modelData
+						readonly property bool isActive: documentViewTools.isWritingTool(documentViewTools.activePen.tool) && documentViewTools.activePen.thickness === modelData.thickness
+						width: 64
+						height: 48
+						Rectangle {
+							visible: parent.isActive
+							anchors.fill: parent
+							radius: 8
+							color: "white"
+							border.width: 2
+							border.color: "black"
+							antialiasing: false
+						}
+						Rectangle {
+							anchors.centerIn: parent
+							width: 36
+							height: modelData.bar
+							color: "black"
+							antialiasing: false
+						}
+						MouseArea {
+							anchors.fill: parent
+							onClicked: {
+								if (!documentViewTools.isWritingTool(documentViewTools.activePen.tool)) {
+									toolbar.selectPen("primary");
+								}
+								documentViewTools.activePen.thickness = modelData.thickness;
+							}
+						}
+					}
+				}
+			}
 			Row {
 				id: rmDrawPens
 				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible
