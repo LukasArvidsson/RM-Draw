@@ -1704,7 +1704,7 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 				id: rmDrawWidths
 				visible: rmDrawPens.visible
 				x: root.width - width - 24
-				y: 24
+				y: 160 /* clears the top-right menu buttons */
 				z: 100
 				spacing: 12
 				Repeater {
