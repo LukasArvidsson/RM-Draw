@@ -3,8 +3,8 @@
 # Usage: ./deploy.sh [host]   (default host: 10.11.99.1, the USB address)
 # Override the firmware folder with FW=3.29 ./deploy.sh
 # The tablet model is detected automatically; override with MODEL=move or
-# MODEL=pro. Lines marked PRO_ONLY in the .qmd (pencil, white dot) are only
-# kept for the Paper Pro.
+# MODEL=pro. Lines marked PRO_ONLY in the .qmd (pencil, white dot) and blocks
+# between PRO_ONLY_BEGIN/END (line widths) are only kept for the Paper Pro.
 set -euo pipefail
 
 HOST="${1:-10.11.99.1}"
@@ -28,7 +28,7 @@ OUT="$(mktemp)"
 trap 'rm -f "$OUT"' EXIT
 case "$MODEL" in
   pro)  cp "$SRC" "$OUT" ;;
-  move) grep -v 'PRO_ONLY' "$SRC" > "$OUT" ;;
+  move) sed '/PRO_ONLY_BEGIN/,/PRO_ONLY_END/d' "$SRC" | grep -v 'PRO_ONLY' > "$OUT" ;;
   *) echo "MODEL must be move or pro" >&2; exit 1 ;;
 esac
 

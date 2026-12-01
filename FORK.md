@@ -17,6 +17,8 @@ Licensed GPL-3.0 like the original (see `LICENSE`).
 - Paper Pro only: a Pencil after the Highlighter and a white dot after
   green (lines marked `PRO_ONLY`; `deploy.sh` detects the model and strips
   them for the Paper Pro Move, or set `MODEL=move|pro`).
+- Paper Pro only: small, medium and heavy line widths stacked above the
+  Fountain pen (small nearest the pen), in a `PRO_ONLY_BEGIN/END` block.
 - The floating layers bar is unchanged.
 
 ## If the document view breaks after a deploy
