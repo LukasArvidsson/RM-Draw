@@ -1699,16 +1699,16 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 					}
 				}
 			}
-			// PRO_ONLY_BEGIN: line widths above the fountain pen (Paper Pro only)
+			// PRO_ONLY_BEGIN: line widths in the top-right corner (Paper Pro only)
 			Column {
 				id: rmDrawWidths
 				visible: rmDrawPens.visible
-				x: rmDrawPens.x
-				y: rmDrawPens.y - height - 12
+				x: root.width - width - 24
+				y: 24
 				z: 100
 				spacing: 12
 				Repeater {
-					/* top to bottom: heavy, medium, small (small sits next to the pen) */
+					/* top to bottom: heavy, medium, small */
 					model: [
 						{ thickness: 3, icon: "qrc:/ark/icons/stroke_thick", name: "Heavy" },
 						{ thickness: 2, icon: "qrc:/ark/icons/stroke_medium", name: "Medium" },
