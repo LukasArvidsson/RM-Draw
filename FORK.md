@@ -59,3 +59,10 @@ then restart xovi.
 
 When the tablet updates firmware, start from the new version's folder and set
 `FW=<version> ./deploy.sh`.
+
+## If the addon doesn't show up
+
+After the tablet restarts, xovi isn't loaded until its start script runs again,
+so no addon loads, whatever version is on the tablet. Run
+`ssh root@10.11.99.1 /home/root/xovi/start`. `deploy.sh` now checks for this
+and warns you.

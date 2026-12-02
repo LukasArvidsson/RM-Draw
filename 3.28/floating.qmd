@@ -1721,6 +1721,16 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 					}
 				}
 			}
+			Text {
+				/* TEMPORARY: shows candidate "overview open" flags so we can pick the right one. */
+				id: rmDrawDebug
+				z: 1000
+				anchors.horizontalCenter: parent.horizontalCenter
+				y: 24
+				font.pointSize: 10
+				color: "black"
+				text: "pagesVisible=" + String(root.pagesVisible) + "  pages.visible=" + String(typeof pages !== "undefined" && pages ? pages.visible : "n/a") + "  sceneView.visible=" + String(sceneView.visible)
+			}
 			Item {
 				id: rmDrawEye
 				/* Eye toggle, top-left, level with the top line-width button.
