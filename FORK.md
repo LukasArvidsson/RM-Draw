@@ -30,9 +30,6 @@ Licensed GPL-3.0 like the original (see `LICENSE`).
 - Top-left corner (both tablets), top to bottom: an eye toggle (level with the
   top line-width button) that hides every control except the line widths,
   then page overview, then the selection tool (lasso Select mode).
-- All RM-Draw controls hide while the page overview is open (however it was
-  opened) and come back when you return to the page. This follows the app's
-  `pagesVisible` flag on the document view.
 - Opening a document switches to the Fineliner, black, medium width.
 - The floating layers bar is unchanged.
 
