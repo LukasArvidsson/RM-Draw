@@ -1634,7 +1634,7 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 		INSERT {
 			Column {
 				id: rmDrawPens
-				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible
+				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible && !rmDrawEye.toolsHidden
 				x: 24
 				y: root.height - height - 24
 				z: 100
@@ -1722,11 +1722,83 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 				}
 			}
 			Item {
-				id: rmDrawSelect
-				/* Selection tool (lasso "Select" mode), top-left, level with the top line-width button */
-				visible: rmDrawPens.visible
+				id: rmDrawEye
+				/* Eye toggle, top-left, level with the top line-width button.
+				   Hides every RM-Draw control except the line widths (and itself). */
+				property bool toolsHidden: false
+				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible
 				x: 24
 				y: 120
+				z: 100
+				width: 64
+				height: 64
+				Image {
+					id: rmDrawEyeIcon
+					anchors.centerIn: parent
+					width: 48
+					height: 48
+					sourceSize.width: 48
+					sourceSize.height: 48
+					fillMode: Image.PreserveAspectFit
+					source: rmDrawEye.toolsHidden ? "qrc:/ark/icons/eye_closed" : "qrc:/ark/icons/eye"
+				}
+				Text {
+					anchors.centerIn: parent
+					visible: rmDrawEyeIcon.status === Image.Error
+					text: rmDrawEye.toolsHidden ? "Show" : "Hide"
+					font.pointSize: 8
+					color: "black"
+				}
+				MouseArea {
+					anchors.fill: parent
+					onClicked: { rmDrawEye.toolsHidden = !rmDrawEye.toolsHidden; }
+				}
+			}
+			Item {
+				id: rmDrawOverview
+				/* Page overview, top-left, below the eye */
+				visible: rmDrawPens.visible
+				x: 24
+				y: 120 + 64 + 12
+				z: 100
+				width: 64
+				height: 64
+				Image {
+					id: rmDrawOverviewIcon
+					anchors.centerIn: parent
+					width: 48
+					height: 48
+					sourceSize.width: 48
+					sourceSize.height: 48
+					fillMode: Image.PreserveAspectFit
+					source: "qrc:/ark/icons/page_overview"
+				}
+				Text {
+					anchors.centerIn: parent
+					visible: rmDrawOverviewIcon.status === Image.Error
+					text: "Pages"
+					font.pointSize: 8
+					color: "black"
+				}
+				MouseArea {
+					anchors.fill: parent
+					/* Same steps upstream's floating layers bar uses to open the overview */
+					onClicked: {
+						root.openOverview();
+						toolbar.selectLastTool();
+						sceneView.hwcSelectionTool.close();
+						pages.setSelected([]);
+						pages.fromConvert = false;
+						root.newPageVisible = false;
+					}
+				}
+			}
+			Item {
+				id: rmDrawSelect
+				/* Selection tool (lasso "Select" mode), top-left, below page overview */
+				visible: rmDrawPens.visible
+				x: 24
+				y: 120 + 2 * (64 + 12)
 				z: 100
 				width: 64
 				height: 64
@@ -1769,7 +1841,7 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 			// PRO_ONLY_BEGIN: line widths in the top-right corner (Paper Pro only)
 			Column {
 				id: rmDrawWidths
-				visible: rmDrawPens.visible
+				visible: rmDrawEye.visible
 				x: root.width - width - 24
 				y: 120 /* clears the top-right menu buttons */
 				z: 100
@@ -1828,7 +1900,7 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 			// PRO_ONLY_END
 			Row {
 				id: rmDrawColours
-				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible
+				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible && !rmDrawEye.toolsHidden
 				x: root.width - width - 24
 				y: root.height - height - 24
 				z: 100

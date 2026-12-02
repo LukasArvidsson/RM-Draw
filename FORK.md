@@ -27,8 +27,9 @@ Licensed GPL-3.0 like the original (see `LICENSE`).
   and the shader gets blue, green and magenta
   (tapping the shader itself resets it to gray).
 - Tapping the highlighter turns on snap to text.
-- Selection tool (lasso Select mode) in the top-left corner, level with the
-  top line-width button (both tablets).
+- Top-left corner (both tablets), top to bottom: an eye toggle (level with the
+  top line-width button) that hides every control except the line widths,
+  then page overview, then the selection tool (lasso Select mode).
 - Opening a document switches to the Fineliner, black, medium width.
 - The floating layers bar is unchanged.
 
