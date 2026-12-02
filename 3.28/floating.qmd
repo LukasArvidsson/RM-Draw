@@ -1785,9 +1785,9 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 						}
 						if (tool === 23) {
 							return [
-								{ rgb: 1075912220, shown: "gray" },
 								{ rgb: 1295010528, shown: "deepskyblue" },
-								{ rgb: 1945823001, shown: "yellow" }
+								{ rgb: 2157042289, shown: "forestgreen" },
+								{ rgb: 2160099282, shown: "magenta" }
 							];
 						}
 						return [

@@ -22,7 +22,8 @@ Licensed GPL-3.0 like the original (see `LICENSE`).
 - Shader in the pen row (last, both tablets). Tapping it resets to gray.
 - The colour dots follow the active tool: pens get magenta, blue and green
   (plus white on the Paper Pro), the highlighter gets yellow, green and pink,
-  and the shader gets gray, blue and yellow.
+  and the shader gets blue, green and magenta
+  (tapping the shader itself resets it to gray).
 - Tapping the highlighter turns on snap to text.
 - The floating layers bar is unchanged.
 
