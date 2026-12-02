@@ -1639,6 +1639,22 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 				y: root.height - height - 24
 				z: 100
 				spacing: 12
+				/* Whenever a document opens: Fineliner, black, medium width.
+				   Delayed a moment so it runs after the tablet restores its own last tool. */
+				property var rmDrawOpenDoc: sceneView.document
+				onRmDrawOpenDocChanged: { if (rmDrawOpenDoc) rmDrawDefaultsTimer.restart(); }
+				Timer {
+					id: rmDrawDefaultsTimer
+					interval: 500
+					repeat: false
+					onTriggered: {
+						toolbar.selectPen("primary");
+						documentViewTools.activePen.tool = 17;
+						documentViewTools.activePen.color = 0;
+						documentViewTools.activePen.colorCode = 4278190080;
+						documentViewTools.activePen.thickness = 2;
+					}
+				}
 				Repeater {
 					model: [
 						/* top to bottom (Fountain sits in the corner) */
@@ -1702,6 +1718,51 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 								documentViewTools.activePen.thickness = currentThickness;
 							}
 						}
+					}
+				}
+			}
+			Item {
+				id: rmDrawSelect
+				/* Selection tool (lasso "Select" mode), top-left, level with the top line-width button */
+				visible: rmDrawPens.visible
+				x: 24
+				y: 120
+				z: 100
+				width: 64
+				height: 64
+				readonly property bool isActive: documentViewTools.activePen.tool === 11
+				Image {
+					id: rmDrawSelectIcon
+					anchors.centerIn: parent
+					width: 48
+					height: 48
+					sourceSize.width: 48
+					sourceSize.height: 48
+					fillMode: Image.PreserveAspectFit
+					source: "qrc:/ark/icons/selection_tool"
+				}
+				Text {
+					anchors.centerIn: parent
+					visible: rmDrawSelectIcon.status === Image.Error
+					text: "Select"
+					font.pointSize: 8
+					color: "black"
+				}
+				Rectangle {
+					visible: parent.isActive
+					anchors.horizontalCenter: parent.horizontalCenter
+					anchors.bottom: parent.bottom
+					width: 32
+					height: 4
+					radius: 2
+					color: "black"
+					antialiasing: false
+				}
+				MouseArea {
+					anchors.fill: parent
+					onClicked: {
+						toolbar.floatSelectSelectionMode(ToolbarModel.SelectionToolMode.Select);
+						toolbar.selectSelection();
 					}
 				}
 			}
