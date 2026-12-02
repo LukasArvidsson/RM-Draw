@@ -1634,7 +1634,7 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 		INSERT {
 			Column {
 				id: rmDrawPens
-				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible && root.pagesVisible !== true && !rmDrawEye.toolsHidden
+				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible && !rmDrawEye.toolsHidden
 				x: 24
 				y: root.height - height - 24
 				z: 100
@@ -1726,7 +1726,7 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 				/* Eye toggle, top-left, level with the top line-width button.
 				   Hides every RM-Draw control except the line widths (and itself). */
 				property bool toolsHidden: false
-				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible && root.pagesVisible !== true
+				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible
 				x: 24
 				y: 120
 				z: 100
@@ -1900,7 +1900,7 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 			// PRO_ONLY_END
 			Row {
 				id: rmDrawColours
-				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible && root.pagesVisible !== true && !rmDrawEye.toolsHidden
+				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible && !rmDrawEye.toolsHidden
 				x: root.width - width - 24
 				y: root.height - height - 24
 				z: 100
