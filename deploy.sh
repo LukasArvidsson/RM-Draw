@@ -37,8 +37,19 @@ scp "$OUT" "root@$HOST:$QMD_DIR/floating.qmd"
 
 echo "Restarting xovi..."
 # xovi installs its own start script; fall back to restarting xochitl.
+# Output is shown so a failed start doesn't look like a success.
 ssh "root@$HOST" '
   if [ -x /home/root/xovi/start ]; then /home/root/xovi/start
   else systemctl restart xochitl; fi
-' >/dev/null 2>&1 || true
-echo "Done. The toolbar reloads once the UI is back."
+' || echo "Warning: the restart command reported an error (see above)." >&2
+
+# After a tablet reboot xovi is not loaded until its start script runs again,
+# and then no addon loads. Check that the running xochitl has xovi preloaded.
+sleep 5
+if ssh "root@$HOST" 'tr "\0" "\n" < /proc/$(pidof xochitl)/environ | grep -q xovi'; then
+  echo "Done. xovi is running; the toolbar reloads once the UI is back."
+else
+  echo "Warning: xochitl is running without xovi (or hasn't restarted yet), so the addon may not load." >&2
+  echo "Run: ssh root@$HOST /home/root/xovi/start" >&2
+  exit 1
+fi
