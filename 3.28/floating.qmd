@@ -1641,12 +1641,12 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 				spacing: 12
 				Repeater {
 					model: [
-						/* top to bottom */
-						{ tool: 21, icon: "qrc:/ark/icons/calligraphy_pen_tip", name: "Fountain" },
-						{ tool: 17, icon: "qrc:/ark/icons/fineliner_tip", name: "Fineliner" },
-						/* PRO_ONLY */ { tool: 14, icon: "qrc:/ark/icons/pencil_tip", name: "Pencil" },
+						/* top to bottom (Fountain sits in the corner) */
+						{ tool: 18, icon: "qrc:/ark/icons/highlighter_tip", name: "Highlighter" },
 						/* PRO_ONLY */ { tool: 23, icon: "qrc:/ark/icons/shader_tip", name: "Shader" },
-						{ tool: 18, icon: "qrc:/ark/icons/highlighter_tip", name: "Highlighter" }
+						/* PRO_ONLY */ { tool: 14, icon: "qrc:/ark/icons/pencil_tip", name: "Pencil" },
+						{ tool: 17, icon: "qrc:/ark/icons/fineliner_tip", name: "Fineliner" },
+						{ tool: 21, icon: "qrc:/ark/icons/calligraphy_pen_tip", name: "Fountain" }
 					]
 					Item {
 						required property var modelData
