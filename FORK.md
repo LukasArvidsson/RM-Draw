@@ -19,6 +19,12 @@ Licensed GPL-3.0 like the original (see `LICENSE`).
   them for the Paper Pro Move, or set `MODEL=move|pro`).
 - Paper Pro only: heavy, medium and small line widths stacked top to bottom
   in the top-right corner, in a `PRO_ONLY_BEGIN/END` block.
+- Shader in the pen row (last, both tablets). Tapping it resets to gray.
+- The colour dots follow the active tool: pens get magenta, blue and green
+  (plus white on the Paper Pro), the highlighter gets yellow, green and pink,
+  and the shader gets blue, green and magenta
+  (tapping the shader itself resets it to gray).
+- Tapping the highlighter turns on snap to text.
 - The floating layers bar is unchanged.
 
 ## If the document view breaks after a deploy
