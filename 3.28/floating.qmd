@@ -1722,11 +1722,50 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 				}
 			}
 			Item {
-				id: rmDrawSelect
-				/* Selection tool (lasso "Select" mode), top-left, level with the top line-width button */
+				id: rmDrawOverview
+				/* Page overview, top-left, level with the top line-width button */
 				visible: rmDrawPens.visible
 				x: 24
 				y: 120
+				z: 100
+				width: 64
+				height: 64
+				Image {
+					id: rmDrawOverviewIcon
+					anchors.centerIn: parent
+					width: 48
+					height: 48
+					sourceSize.width: 48
+					sourceSize.height: 48
+					fillMode: Image.PreserveAspectFit
+					source: "qrc:/ark/icons/page_overview"
+				}
+				Text {
+					anchors.centerIn: parent
+					visible: rmDrawOverviewIcon.status === Image.Error
+					text: "Pages"
+					font.pointSize: 8
+					color: "black"
+				}
+				MouseArea {
+					anchors.fill: parent
+					/* Same steps upstream's floating layers bar uses to open the overview */
+					onClicked: {
+						root.openOverview();
+						toolbar.selectLastTool();
+						sceneView.hwcSelectionTool.close();
+						pages.setSelected([]);
+						pages.fromConvert = false;
+						root.newPageVisible = false;
+					}
+				}
+			}
+			Item {
+				id: rmDrawSelect
+				/* Selection tool (lasso "Select" mode), top-left, one spot below page overview */
+				visible: rmDrawPens.visible
+				x: 24
+				y: 120 + 64 + 12
 				z: 100
 				width: 64
 				height: 64
