@@ -1645,7 +1645,7 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 						{ tool: 21, icon: "qrc:/ark/icons/calligraphy_pen_tip", name: "Fountain" },
 						{ tool: 17, icon: "qrc:/ark/icons/fineliner_tip", name: "Fineliner" },
 						/* PRO_ONLY */ { tool: 14, icon: "qrc:/ark/icons/pencil_tip", name: "Pencil" },
-						{ tool: 23, icon: "qrc:/ark/icons/shader_tip", name: "Shader" },
+						/* PRO_ONLY */ { tool: 23, icon: "qrc:/ark/icons/shader_tip", name: "Shader" },
 						{ tool: 18, icon: "qrc:/ark/icons/highlighter_tip", name: "Highlighter" }
 					]
 					Item {

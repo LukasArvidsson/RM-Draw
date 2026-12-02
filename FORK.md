@@ -20,7 +20,7 @@ Licensed GPL-3.0 like the original (see `LICENSE`).
 - Paper Pro only: heavy, medium and small line widths stacked top to bottom
   in the top-right corner, in a `PRO_ONLY_BEGIN/END` block.
 - Pens stack vertically in the bottom-left corner, top to bottom: Fountain,
-  Fineliner, Pencil (Paper Pro only), Shader, Highlighter. Tapping the shader
+  Fineliner, Pencil and Shader (both Paper Pro only), Highlighter. Tapping the shader
   resets it to gray.
 - The colour dots follow the active tool: pens get magenta, blue and green
   (plus white on the Paper Pro), the highlighter gets yellow, green and pink,
