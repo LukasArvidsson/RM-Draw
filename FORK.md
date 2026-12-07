@@ -22,7 +22,8 @@ Licensed GPL-3.0 like the original (see `LICENSE`).
 - Pens stack vertically in the bottom-left corner, top to bottom: Highlighter,
   Shader and Pencil (both Paper Pro only), Fineliner, Fountain (in the corner).
   Tapping the shader resets it to gray.
-- The colour dots follow the active tool: pens get magenta, blue and green
+- The colour dots stack vertically in the bottom-right corner, top to bottom
+  in the order listed below. They follow the active tool: pens get magenta, blue and green
   (plus white on the Paper Pro), the highlighter gets yellow, green and pink,
   and the shader gets blue, green and magenta
   (tapping the shader itself resets it to gray).
