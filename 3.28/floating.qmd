@@ -1898,7 +1898,7 @@ AFFECT /qml/device/view/documentview/DocumentView.qml
 				}
 			}
 			// PRO_ONLY_END
-			Row {
+			Column {
 				id: rmDrawColours
 				visible: (sceneView.notePage || sceneView.document) && toolbar.rmDrawVisible && pages.visible !== true && !rmDrawEye.toolsHidden
 				x: root.width - width - 24
